@@ -1,9 +1,23 @@
 package main
 
 import (
+	"errors"
 	"fmt"
 	"os"
 )
+
+// takes in file path and returns if file exists or not or error
+
+func fileExist(path string) (bool, error) {
+	_, err := os.Lstat(path)
+	if err != nil {
+		if errors.Is(err, os.ErrNotExist) {
+			return false, nil
+		}
+		return false, err
+	}
+	return true, err // because outputs bool or error
+}
 
 func main() {
 	fmt.Println("File handling")
@@ -14,6 +28,10 @@ func main() {
 		return
 	}
 	fmt.Println("This reads readme file\n", string(content))
+	fmt.Println("---------------------------------")
+
+	isExist, err := fileExist(target_file)
+	fmt.Println("File status is", isExist)
 	fmt.Println("---------------------------------")
 	filePath := "data.txt"
 	data, err := os.ReadFile(filePath)
